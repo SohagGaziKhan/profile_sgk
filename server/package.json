@@ -1,0 +1,53 @@
+{
+  "name": "portfolio-platform-server",
+  "version": "1.0.0",
+  "description": "Secure, modular backend for a dynamic personal portfolio platform",
+  "type": "module",
+  "main": "server.js",
+  "engines": {
+    "node": ">=20.11"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "seed:admin": "node db/seeders/admin.seeder.js",
+    "seed:defaults": "node db/seeders/defaults.seeder.js",
+    "migrate": "node db/migrations/run.js",
+    "test": "vitest run",
+    "test:unit": "vitest run tests/unit",
+    "test:integration": "vitest run tests/integration --exclude tests/integration/security.test.js",
+    "test:security": "vitest run tests/integration/security.test.js tests/unit/security.unit.test.js",
+    "test:performance": "vitest run tests/performance",
+    "audit": "npm audit --omit=dev",
+    "seed:demo": "node db/seeders/demo.seeder.js",
+    "seed:demo:remove": "node db/seeders/demo.seeder.js --remove"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "cookie-parser": "^1.4.7",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.21.2",
+    "express-rate-limit": "^7.5.0",
+    "file-type": "^19.6.0",
+    "helmet": "^8.0.0",
+    "jsonwebtoken": "^9.0.2",
+    "mongoose": "^8.9.5",
+    "multer": "^1.4.5-lts.1",
+    "node-cron": "^3.0.3",
+    "pino": "^9.6.0",
+    "sanitize-html": "^2.14.0",
+    "sharp": "^0.33.5",
+    "swagger-ui-express": "^5.0.1",
+    "zod": "^3.24.1"
+  },
+  "optionalDependencies": {
+    "@aws-sdk/client-s3": "^3.700.0",
+    "nodemailer": "^6.9.16"
+  },
+  "devDependencies": {
+    "mongodb-memory-server": "^10.1.2",
+    "supertest": "^7.0.0",
+    "vitest": "^2.1.8"
+  }
+}

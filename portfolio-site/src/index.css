@@ -1,0 +1,138 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-ink: 7 7 10;
+  --color-surface: 12 12 16;
+  --color-panel: 16 16 20;
+  --color-line: 38 38 44;
+  --color-muted: 141 138 133;
+  --color-ember: 255 90 31;
+  --color-flame: 255 154 60;
+  --color-navbar: 7 7 10;
+  --color-footer: 7 7 10;
+  --color-text: 244 241 236;
+  --color-button: 255 90 31;
+  --color-button-text: 18 8 0;
+  --font-body: Inter, system-ui, sans-serif;
+  --font-heading: Oswald, Impact, sans-serif;
+  --base-font-size: 16px;
+  --base-line-height: 1.6;
+  font-family: var(--font-body);
+  color: rgb(var(--color-text));
+  background: rgb(var(--color-ink));
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  color-scheme: dark;
+  font-optical-sizing: auto;
+  font-weight: 400;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-width: 320px;
+  scroll-padding-top: 88px;
+  scroll-behavior: smooth;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  overflow-x: hidden;
+  padding-bottom: env(safe-area-inset-bottom, 0);
+  background: rgb(var(--color-ink));
+  color: rgb(var(--color-text));
+  font-size: var(--base-font-size);
+  line-height: var(--base-line-height);
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+::selection {
+  color: rgb(var(--color-button-text));
+  background: rgb(var(--color-flame));
+}
+
+@layer components {
+  .page-gutter {
+    @apply mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-12;
+  }
+
+  .eyebrow {
+    @apply text-xs font-semibold uppercase tracking-[.28em] text-ember;
+  }
+
+  .section-title {
+    @apply font-heading text-5xl font-bold uppercase leading-[.95] sm:text-7xl lg:text-8xl;
+  }
+
+  .content-card {
+    @apply rounded-2xl border border-line bg-panel p-6 transition duration-300 hover:-translate-y-1 hover:border-ember/70 hover:shadow-glow;
+  }
+
+  .accent-button {
+    @apply inline-flex items-center justify-center rounded-full px-6 py-3 text-sm font-bold shadow-glow transition hover:scale-[1.03] focus:outline-none focus:ring-2 focus:ring-flame focus:ring-offset-2 focus:ring-offset-ink disabled:cursor-not-allowed disabled:opacity-60;
+    background: linear-gradient(135deg, rgb(var(--color-button)), rgb(var(--color-flame)));
+    color: rgb(var(--color-button-text));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
+
+/* ---------- Scroll reveal (see components/common/Reveal.jsx) ---------- */
+.reveal { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease; }
+.reveal.is-visible { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; } }
+
+/* ---------- Article typography (replaces the missing Tailwind typography plugin) ---------- */
+.article { max-width: 72ch; font-size: 1.0625rem; line-height: 1.85; color: rgb(var(--color-text) / .88); overflow-wrap: anywhere; }
+.article > * + * { margin-top: 1.25em; }
+.article h2 { margin-top: 2.2em; font-family: var(--font-heading); font-size: 2rem; font-weight: 600; line-height: 1.15; text-transform: uppercase; color: rgb(var(--color-text)); }
+.article h3 { margin-top: 1.8em; font-family: var(--font-heading); font-size: 1.5rem; font-weight: 600; text-transform: uppercase; color: rgb(var(--color-text)); }
+.article h4 { margin-top: 1.5em; font-size: 1.15rem; font-weight: 600; color: rgb(var(--color-text)); }
+.article h2, .article h3, .article h4 { scroll-margin-top: 96px; }
+.article a { color: rgb(var(--color-flame)); text-decoration: underline; text-underline-offset: 3px; }
+.article a:hover { color: rgb(var(--color-text)); }
+.article ul, .article ol { padding-left: 1.4em; }
+.article ul { list-style: disc; } .article ol { list-style: decimal; }
+.article li::marker { color: rgb(var(--color-ember)); }
+.article li + li { margin-top: .4em; }
+.article blockquote { border-left: 3px solid rgb(var(--color-ember)); padding: .2em 0 .2em 1.2em; color: rgb(var(--color-muted)); font-style: italic; }
+.article hr { border: 0; border-top: 1px solid rgb(var(--color-line)); margin: 2em 0; }
+.article img { width: 100%; height: auto; border-radius: 1rem; border: 1px solid rgb(var(--color-line)); }
+.article figure { margin: 2em 0; }
+.article figcaption { margin-top: .6em; text-align: center; font-size: .85rem; color: rgb(var(--color-muted)); }
+.article :not(pre) > code { padding: .15em .4em; border-radius: .4em; background: rgb(var(--color-panel)); border: 1px solid rgb(var(--color-line)); font-size: .9em; color: rgb(var(--color-flame)); }
+.article pre { overflow-x: auto; padding: 1.1rem 1.25rem; border-radius: 1rem; background: rgb(var(--color-panel)); border: 1px solid rgb(var(--color-line)); font-size: .9rem; line-height: 1.7; }
+.article pre code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: rgb(var(--color-text) / .9); }
+.article .table-wrap { overflow-x: auto; }
+.article table { width: 100%; border-collapse: collapse; font-size: .95rem; }
+.article th, .article td { border: 1px solid rgb(var(--color-line)); padding: .6rem .8rem; text-align: left; }
+.article th { background: rgb(var(--color-panel)); color: rgb(var(--color-text)); }
+.tok-comment { color: rgb(var(--color-muted)); font-style: italic; }
+.tok-string { color: rgb(var(--color-flame)); }
+.tok-number { color: rgb(var(--color-ember)); }
+.tok-keyword { color: rgb(var(--color-ember)); font-weight: 600; }
