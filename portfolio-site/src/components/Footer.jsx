@@ -38,7 +38,7 @@ export default function Footer({ name, layout, profile }) {
       <div className="page-gutter mt-10 flex flex-wrap items-center justify-between gap-3 border-t border-line pt-6 text-xs">
         <p>{layout?.text || `© ${new Date().getFullYear()} ${name || 'Sohag Gazi Khan'}. All rights reserved.`}</p>
         <div className="flex items-center gap-5">
-          <a href="/admin/login" className="text-muted/70 hover:text-flame">Admin sign in</a>
+          <a href="/owner-login" className="text-muted/70 hover:text-flame">Admin login</a>
           <button type="button" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} className="hover:text-flame">Back to top ↑</button>
         </div>
       </div>

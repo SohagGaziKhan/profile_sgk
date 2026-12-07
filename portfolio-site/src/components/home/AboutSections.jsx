@@ -40,7 +40,7 @@ export function AboutSection({ profile, order, section }) {
     ['Development philosophy', data.developmentPhilosophy],
     ['Career interests', data.careerInterests],
   ].filter(([, text]) => hasText(text));
-  if (!photo && !hasText(data.biography) && detail.length === 0) return null;
+  if (!photo && !hasText(data.biography) && !hasText(data.introduction) && detail.length === 0) return null;
 
   return (
     <Section id="about" order={order} eyebrow="About" title={section?.title && section.title !== 'About Me' ? section.title : 'About'} highlight={section?.title && section.title !== 'About Me' ? '' : 'me.'} description={data.headline}>
@@ -57,8 +57,11 @@ export function AboutSection({ profile, order, section }) {
           {resume && <a href={resume} target="_blank" rel="noreferrer noopener" download className="accent-button mt-6">Download resume</a>}
         </Reveal>
         <Reveal delay={100} className="space-y-5">
+          {data.identities?.length > 0 && <div><p className="eyebrow mb-3">Professional focus</p><div className="flex flex-wrap gap-2">{data.identities.map((identity) => <span key={identity} className="rounded-full border border-ember/30 bg-ember/5 px-3 py-1.5 text-sm">{identity}</span>)}</div></div>}
+          {hasText(data.introduction) && <article className="content-card"><p className="eyebrow mb-4">Introduction</p><p className="whitespace-pre-line text-sm leading-7 text-muted sm:text-base">{data.introduction}</p></article>}
           {hasText(data.biography) && <article className="content-card"><p className="eyebrow mb-4">Biography</p><p className="whitespace-pre-line text-sm leading-7 text-muted sm:text-base">{data.biography}</p></article>}
           {detail.map(([label, text]) => <article key={label} className="content-card"><p className="eyebrow mb-3">{label}</p><p className="whitespace-pre-line text-sm leading-7 text-muted">{text}</p></article>)}
+          <a href="/contact" className="accent-button">Contact me <span aria-hidden="true" className="ml-2">↗</span></a>
         </Reveal>
       </div>
     </Section>

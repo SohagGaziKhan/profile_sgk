@@ -26,7 +26,7 @@ async function run() {
   }
   await Setting.updateOne(
     { key: 'site' },
-    { $set: { key: 'site', value: { ...SETTING_DEFAULTS.site, siteName: 'Sohag Gazi Khan', tagline: 'Full-Stack Development • Cybersecurity • SEO' } } },
+    { $set: { key: 'site', value: { ...SETTING_DEFAULTS.site, siteName: 'Sohag Gazi Khan', tagline: 'Securing the Web. Building the Future.' } } },
     { upsert: true },
   );
   await Setting.updateOne(
@@ -46,7 +46,7 @@ async function run() {
         identities: ['Full-Stack Web Developer', 'Cybersecurity Engineer', 'SEO Specialist'],
       },
       $setOnInsert: {
-        introduction: 'Full-stack engineering with DevOps knowledge, security testing and technical SEO.',
+        introduction: 'I build modern digital experiences, develop scalable web applications, and explore cybersecurity to create secure, reliable, and practical digital solutions.',
         biography: '',
         location: '',
         professionalStatus: 'available',
@@ -55,6 +55,11 @@ async function run() {
       },
     },
     { upsert: true },
+  );
+  // Update only the old seed copy; preserve any owner-written introduction.
+  await Profile.updateOne(
+    { key: 'main', introduction: 'Full-stack engineering with DevOps knowledge, security testing and technical SEO.' },
+    { $set: { introduction: 'I build modern digital experiences, develop scalable web applications, and explore cybersecurity to create secure, reliable, and practical digital solutions.' } },
   );
   await SocialLink.updateOne(
     { platform: 'github' },
@@ -73,8 +78,11 @@ async function run() {
   for (const [category, names] of Object.entries(skillGroups)) {
     for (const name of names) {
       // eslint-disable-next-line no-await-in-loop
+      // Skill names are globally unique (case-insensitive), so match by name
+      // rather than { name, category }; otherwise an existing skill in another
+      // category causes an upsert duplicate-key error on the unique name index.
       await Skill.updateOne(
-        { name, category },
+        { name },
         { $setOnInsert: { name, category, description: '', proficiency: null, experienceLevel: null, technologies: [], displayOrder: order, isVisible: true } },
         { upsert: true },
       );

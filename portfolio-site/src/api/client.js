@@ -47,6 +47,12 @@ export function resolveAssetUrl(value) {
   if (!value) return '';
   try {
     const url = new URL(value, `${API_ORIGIN}/`);
+    // Older local uploads may have been saved with the previous API port.
+    // Keep those database references usable after the local server moves to
+    // the configured API origin.
+    if (url.hostname === '127.0.0.1' && url.port === '5001' && API_ORIGIN.includes('127.0.0.1:5010')) {
+      url.port = '5010';
+    }
     return ['http:', 'https:'].includes(url.protocol) ? url.href : '';
   } catch {
     return '';

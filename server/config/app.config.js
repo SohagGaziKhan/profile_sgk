@@ -68,6 +68,7 @@ const schema = z.object({
   ADMIN_EMAIL: z.string().optional(),
   ADMIN_PASSWORD: z.string().optional(),
   ADMIN_NAME: z.string().default('Super Admin'),
+  ADMIN_RESET: z.enum(['true', 'false']).default('false').transform((v) => v === 'true'),
 });
 
 const parsed = schema.safeParse(process.env);
@@ -145,7 +146,7 @@ const config = Object.freeze({
     pass: e.SMTP_PASS,
     from: e.MAIL_FROM,
   }),
-  seed: Object.freeze({ email: e.ADMIN_EMAIL, password: e.ADMIN_PASSWORD, name: e.ADMIN_NAME }),
+  seed: Object.freeze({ email: e.ADMIN_EMAIL, password: e.ADMIN_PASSWORD, name: e.ADMIN_NAME, reset: e.ADMIN_RESET }),
 });
 
 function ttlToMs(ttl) {

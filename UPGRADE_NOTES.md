@@ -1,5 +1,15 @@
 # Portfolio upgrade notes (Sohag Gazi Khan)
 
+## Audit and prompt alignment (2026-12)
+
+The existing project is already a full React/Vite + Express/Mongoose application; it was not recreated. The repository includes public pages, a database-backed content API, a private admin sign-in with backend-enforced session/CSRF checks, admin content management, media storage adapters, blog publishing, GitHub API proxy, SEO endpoints, and responsive UI. Existing data and custom admin-managed content/theme are retained. Remaining verified limitations are listed below; notably, contribution heatmaps and server-rendered SEO are not implemented.
+
+This pass aligned the homepage and defaults with the supplied brief: its displayed sequence is Hero → Services → Skills → GitHub activity → Latest blog → Contact; homepage service cards and latest posts are capped at three, while skill items are grouped into three featured categories. The default navigation now includes Services and omits Projects (projects remain in the Experience/Projects pages), and the footer no longer exposes an admin sign-in link. `/owner-login` is an alias of the existing private admin login.
+
+New/default theme palettes use a dark charcoal + electric-blue aesthetic. A public Light/Dark control persists the visitor's choice in local storage. Existing database theme settings are deliberately not overwritten: an already-seeded or customized theme remains in effect until changed in Admin > Colors & fonts (or restored to the new defaults).
+
+The current machine could not run validation: `npm` initially was blocked by the sandbox; after approval, the Vite build exited before starting because the installed Node 20.8 binary requires a missing Homebrew `icu4c` 73 library. The backend suite has not been run for the same local Node runtime constraint.
+
 Read this first. It separates what was **verified**, what was **written but not run**, and what **you must configure**.
 
 ## Demo (sample) data

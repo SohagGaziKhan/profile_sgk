@@ -79,6 +79,7 @@ export function useScrollManager({ pathname, hash }) {
 
 export function matchRoute(pathname) {
   const p = pathname.toLowerCase();
+  if (p === '/owner-login') return { key: 'admin/login' };
   if (p === '/' || p === '/home') return { key: 'home' };
   const simple = { '/about': 'about', '/skills': 'skills', '/experience': 'experience', '/projects': 'projects', '/services': 'services', '/blog': 'blog', '/contact': 'contact', '/cybersecurity': 'cybersecurity', '/web-development': 'web-development', '/seo': 'seo' };
   if (simple[p]) return { key: simple[p] };

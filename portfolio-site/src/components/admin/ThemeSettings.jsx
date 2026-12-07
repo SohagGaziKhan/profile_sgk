@@ -101,7 +101,7 @@ export default function ThemeSettings() {
               <legend className="px-2 font-heading text-xl uppercase">{mode} palette</legend>
               <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                 {palette.map(([key, label]) => (
-                  <AdminField key={key} label={label} value={form[mode][key]} onChange={(value) => updateColor(mode, key, value)} placeholder="#ff5a1f" />
+                  <AdminField key={key} label={label} value={form[mode][key]} onChange={(value) => updateColor(mode, key, value)} placeholder="#3b82f6" />
                 ))}
               </div>
             </fieldset>

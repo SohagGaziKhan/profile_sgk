@@ -1,12 +1,13 @@
 import { useEffect, useState } from 'react';
 import { resolveAssetUrl } from '../api/client.js';
+import { toggleThemeMode } from '../utils/theme.js';
 
 const defaultLinks = [
   { label: 'Home', href: '/', visible: true },
   { label: 'About', href: '/about', visible: true },
+  { label: 'Services', href: '/services', visible: true },
   { label: 'Skills', href: '/skills', visible: true },
   { label: 'Experience', href: '/experience', visible: true },
-  { label: 'Projects', href: '/projects', visible: true },
   { label: 'Blog', href: '/blog', visible: true },
   { label: 'Contact', href: '/contact', visible: true },
 ];
@@ -19,10 +20,9 @@ export default function Navbar({ route, pathname, hash, name, logo, navigation }
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('');
   const logoUrl = resolveAssetUrl(logo);
-  const links = (navigation?.length ? navigation : defaultLinks).filter((link) => link.visible !== false);
-  const hireMeIndex = links.findIndex((l) => /hire/i.test(l.label));
-  const navLinks = hireMeIndex >= 0 ? links.filter((_, i) => i !== hireMeIndex) : links;
-  const hire = hireMeIndex >= 0 ? links[hireMeIndex] : { label: 'Hire Me', href: '/contact' };
+  // Keep the public navbar intentionally fixed and minimal. Older CMS layouts
+  // may contain duplicate or extra links, so they must not leak into this bar.
+  const navLinks = defaultLinks;
 
   // Active section indication on the homepage.
   useEffect(() => {
@@ -37,7 +37,7 @@ export default function Navbar({ route, pathname, hash, name, logo, navigation }
     const retry = window.setTimeout(attach, 1500); // sections mount after their API data arrives
     return () => { observer.disconnect(); window.clearTimeout(retry); };
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [route, links.length]);
+  }, [route, navLinks.length]);
 
   function isActive(href) {
     const target = publicHref(href);
@@ -69,9 +69,7 @@ export default function Navbar({ route, pathname, hash, name, logo, navigation }
               </a>
             );
           })}
-          <a href={publicHref(hire.href)} onClick={() => setMenuOpen(false)} className="accent-button mt-2 md:mt-0">
-            {hire.label} <span aria-hidden="true" className="ml-2">↗</span>
-          </a>
+          <button type="button" onClick={() => { toggleThemeMode(); setMenuOpen(false); }} className={itemClass(false)} aria-label="Toggle light and dark theme">Light / dark</button>
         </div>
       </nav>
     </header>

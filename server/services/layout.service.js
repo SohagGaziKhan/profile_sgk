@@ -10,20 +10,19 @@ const TITLES = {
   intro: 'Introduction', currentWork: 'Currently Working On', github: 'GitHub Activity', services: 'What I Can Do', social: 'Social Media',
 };
 
-// Homepage order: identity first, then credibility, work, activity, services, writing, contact.
-const DEFAULT_ORDER = ['hero', 'intro', 'about', 'experience', 'skills', 'projects', 'currentWork', 'github', 'education', 'certifications', 'services', 'blog', 'social', 'contact', 'research'];
+// Homepage order follows the public brief; legacy sections remain configurable in admin but are not rendered on Home.
+const DEFAULT_ORDER = ['hero', 'services', 'skills', 'github', 'blog', 'contact', 'intro', 'about', 'experience', 'projects', 'currentWork', 'education', 'certifications', 'social', 'research'];
 
 export const DEFAULT_LAYOUT = Object.freeze({
   sections: DEFAULT_ORDER.map((key, i) => ({ key, title: TITLES[key], description: '', order: (i + 1) * 10, visible: true, layout: SECTION_VARIANTS[key][0] })),
   navigation: [
     { label: 'Home', href: '/', order: 10, visible: true, openInNewTab: false },
     { label: 'About', href: '/about', order: 20, visible: true, openInNewTab: false },
-    { label: 'Skills', href: '/skills', order: 30, visible: true, openInNewTab: false },
-    { label: 'Experience', href: '/experience', order: 40, visible: true, openInNewTab: false },
-    { label: 'Projects', href: '/projects', order: 50, visible: true, openInNewTab: false },
+    { label: 'Services', href: '/services', order: 30, visible: true, openInNewTab: false },
+    { label: 'Skills', href: '/skills', order: 40, visible: true, openInNewTab: false },
+    { label: 'Experience', href: '/experience', order: 50, visible: true, openInNewTab: false },
     { label: 'Blog', href: '/blog', order: 60, visible: true, openInNewTab: false },
     { label: 'Contact', href: '/contact', order: 70, visible: true, openInNewTab: false },
-    { label: 'Hire Me', href: '/contact', order: 80, visible: true, openInNewTab: false },
   ],
   footer: { text: '', showSocialLinks: true, links: [] },
   homepageBlocks: [],
@@ -45,8 +44,12 @@ function withNewSections(config) {
   const have = new Set((config.sections || []).map((s) => s.key));
   const missing = clone(DEFAULT_LAYOUT).sections.filter((s) => !have.has(s.key));
   const oldPageLinks = { '/#about': '/about', '/#experience': '/experience', '/#projects': '/projects' };
-  const navigation = (config.navigation || []).map((item) => oldPageLinks[item.href] ? { ...item, href: oldPageLinks[item.href] } : item);
-  const defaultPageLinks = clone(DEFAULT_LAYOUT).navigation.filter((item) => ['/skills', '/experience'].includes(item.href));
+  const navigation = (config.navigation || [])
+    .map((item) => oldPageLinks[item.href] ? { ...item, href: oldPageLinks[item.href] } : item)
+    .filter((item) => !/^(projects?|hire me|dashboard)$/i.test(item.label) && !/\/dashboard(?:\/|$)/i.test(item.href));
+  const defaultPageLinks = clone(DEFAULT_LAYOUT).navigation
+    .filter((item) => ['/services', '/skills', '/experience', '/blog', '/contact'].includes(item.href))
+    .map((item) => item.href === '/services' ? { ...item, order: 25 } : item);
   for (const link of defaultPageLinks) {
     if (!navigation.some((item) => item.href === link.href)) navigation.push(link);
   }

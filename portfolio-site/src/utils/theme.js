@@ -26,7 +26,8 @@ function parseRgb(value) {
 export function applyTheme(theme) {
   if (!theme) return;
   const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-  const mode = theme.defaultMode === 'system' ? (prefersDark ? 'dark' : 'light') : theme.defaultMode;
+  const savedMode = window.localStorage.getItem('portfolio-theme-mode');
+  const mode = savedMode === 'dark' || savedMode === 'light' ? savedMode : (theme.defaultMode === 'system' ? (prefersDark ? 'dark' : 'light') : theme.defaultMode);
   const colors = theme[mode] || theme.dark;
   const root = document.documentElement;
   const colorVars = {
@@ -54,4 +55,11 @@ export function applyTheme(theme) {
   if (typography.baseFontSize) root.style.setProperty('--base-font-size', typography.baseFontSize);
   if (typography.lineHeight) root.style.setProperty('--base-line-height', typography.lineHeight);
   root.style.colorScheme = mode;
+  root.dataset.themeMode = mode;
+}
+
+export function toggleThemeMode() {
+  const next = document.documentElement.dataset.themeMode === 'dark' ? 'light' : 'dark';
+  window.localStorage.setItem('portfolio-theme-mode', next);
+  window.dispatchEvent(new Event('portfolio:theme-change'));
 }

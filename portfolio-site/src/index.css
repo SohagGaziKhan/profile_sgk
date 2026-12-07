@@ -3,18 +3,18 @@
 @tailwind utilities;
 
 :root {
-  --color-ink: 7 7 10;
-  --color-surface: 12 12 16;
-  --color-panel: 16 16 20;
-  --color-line: 38 38 44;
-  --color-muted: 141 138 133;
-  --color-ember: 255 90 31;
-  --color-flame: 255 154 60;
-  --color-navbar: 7 7 10;
-  --color-footer: 7 7 10;
-  --color-text: 244 241 236;
-  --color-button: 255 90 31;
-  --color-button-text: 18 8 0;
+  --color-ink: 7 11 20;
+  --color-surface: 11 18 32;
+  --color-panel: 16 26 43;
+  --color-line: 37 51 74;
+  --color-muted: 148 163 184;
+  --color-ember: 59 130 246;
+  --color-flame: 96 165 250;
+  --color-navbar: 7 11 20;
+  --color-footer: 7 11 20;
+  --color-text: 239 246 255;
+  --color-button: 59 130 246;
+  --color-button-text: 255 255 255;
   --font-body: Inter, system-ui, sans-serif;
   --font-heading: Oswald, Impact, sans-serif;
   --base-font-size: 16px;

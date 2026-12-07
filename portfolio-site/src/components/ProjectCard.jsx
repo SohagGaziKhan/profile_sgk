@@ -2,7 +2,8 @@ import { resolveAssetUrl } from '../api/client.js';
 import { STATUS_LABELS, techName } from '../utils/format.js';
 
 export default function ProjectCard({ project }) {
-  const image = resolveAssetUrl(project.featuredImage);
+  const galleryImage = Array.isArray(project.gallery) ? (project.gallery[0]?.url || project.gallery[0]) : '';
+  const image = resolveAssetUrl(project.featuredImage || galleryImage);
   const technologies = (project.technologies || []).map(techName).filter(Boolean);
   const github = resolveAssetUrl(project.githubUrl);
   const demo = resolveAssetUrl(project.liveDemoUrl);

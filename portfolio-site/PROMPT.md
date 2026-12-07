@@ -11,6 +11,59 @@
 
 ---
 
+# CURRENT PROJECT BASELINE — KEEP THIS IN SYNC
+
+This prompt is the authoritative working brief for the existing repository. It describes an upgrade of the codebase in this folder; do not create a replacement project.
+
+## Verified architecture
+
+- Frontend: React 18 + Vite + Tailwind CSS, with an in-repository History API router.
+- Frontend entry point: `portfolio-site/src/App.jsx`.
+- Backend: Node.js 20.11+ + Express + Mongoose REST API under `server/`.
+- Database: MongoDB with existing models for profile, education, services, skills, projects, blogs, social links, contact messages, theme, layout, media, and admin sessions.
+- Authentication: private Super Admin login with server-side sessions, HttpOnly cookies, CSRF protection, rate limiting, and backend authorization. There is no public registration.
+- Admin routes: `/owner-login` and `/admin/login` lead to the private login; public navigation must never expose a Dashboard link.
+- Public routes include Home, About, Services, Skills, Experience, Projects, Blog, Blog details, Contact, and service/project details.
+- Public content is API-backed; unpublished/draft records must never be returned by public endpoints.
+- Existing custom admin data, database records, API contracts, and uploaded media are preserved unless a migration is explicitly required and backward compatible.
+
+## Current public homepage contract
+
+The homepage section order is:
+
+1. Navbar.
+2. Interactive 3D Hero.
+3. Services — exactly 3 featured cards.
+4. Skills — exactly 3 grouped cards: Cybersecurity, Development, and DevOps & SEO.
+5. GitHub Activity.
+6. Latest Blog — exactly 3 published cards.
+7. Contact.
+8. Footer.
+
+The layout remains CMS-controlled for visibility, but the public Home page must not reintroduce the removed legacy sections between these required sections. All displayed values must come from the API or verified owner content.
+
+## Current visual and theme contract
+
+- Default visual direction: premium dark charcoal technology aesthetic with electric-blue accents, restrained gradients, readable typography, and responsive cards.
+- Theme values are centralized in the backend theme defaults and frontend CSS variables.
+- Light and dark palettes are supported. The visitor can toggle modes and the choice is persisted in browser local storage.
+- Existing owner-customized database theme values are not overwritten automatically; only a deliberate Admin theme update or restore-default action changes them.
+- Respect `prefers-reduced-motion`; keep 3D lazy-loaded, GPU-conscious, and provide a lightweight fallback.
+
+## Current content truth
+
+Use only facts explicitly supplied by the owner or stored in the project. The verified identity is **Sohag Gazi Khan**, positioned as Full-Stack Web Developer, Cybersecurity Engineer, and SEO Specialist, with the statement “Securing the Web. Building the Future.” Do not invent employers, clients, certifications, achievements, statistics, testimonials, URLs, education details, proficiency percentages, or security credentials. The supplied education facts are BSc in Computer Science & Engineering (ongoing, expected 2027), HSC (2021, Institute of Science, Trade & Technology), and SSC (2019); do not invent an SSC institution.
+
+## Validation and reporting rule
+
+Before claiming completion, inspect changed files and report what is verified, what requires MongoDB/environment configuration, and what could not be run. A build/test failure caused by local tooling (for example, an unavailable Node/ICU runtime) must be reported honestly rather than hidden.
+
+When this prompt conflicts with an existing working API contract or owner-managed data, preserve the working contract and document the compatibility decision.
+
+---
+
+---
+
 # 1. YOUR ROLE
 
 Act as a Senior Full-Stack Software Architect, Senior React Developer, 3D Web Developer, UI/UX Engineer, Backend Engineer, Cybersecurity Engineer, and DevOps Engineer.
@@ -59,9 +112,7 @@ Preserve:
 - Existing design language.
 - Existing responsive behavior where it is already working.
 
-DO NOT introduce a completely new color palette.
-
-DO NOT arbitrarily change the background or text colors.
+Do not arbitrarily change a customized owner theme. The repository's current default palette is dark charcoal with electric-blue accents; preserve that centralized token system and allow Admin theme overrides.
 
 DO NOT replace the existing design with a generic dark developer template.
 
@@ -176,11 +227,11 @@ Build a complete personal portfolio with the following navigation structure.
 
 1. Home
 2. About
-3. Experience
-4. Projects / Portfolio
-5. Blog
-6. Contact
-7. Hire Me
+3. Services
+4. Skills
+5. Experience
+6. Blog
+7. Contact
 
 Requirements:
 
@@ -192,7 +243,7 @@ Requirements:
 - Smooth navigation transitions.
 - Consistent existing design language.
 
-The Hire Me button should navigate to the contact section or contact page.
+Do not add a public Dashboard or owner-login link to the main navbar. Contact CTAs may navigate to the Contact page.
 
 # 5. HOMEPAGE — COMPLETE SECTION STRUCTURE
 
@@ -213,7 +264,7 @@ Include:
 - Three professional identities.
 - A short professional description.
 - View My Projects CTA.
-- Hire Me CTA.
+- Explore My Work CTA.
 - Download Resume CTA, when a resume has been uploaded.
 - Social media links.
 
@@ -583,7 +634,7 @@ Each profile should support:
 
 Do not hardcode social media URLs.
 
-## Section 15: Contact & Hire Me
+## Section 15: Contact
 
 Create a professional contact section.
 
@@ -595,7 +646,7 @@ Include:
 - Location.
 - Contact form.
 - Professional availability status.
-- Hire Me CTA.
+- Contact / collaboration CTA.
 
 Contact form fields:
 
@@ -1620,13 +1671,13 @@ Do not use placeholder content as real professional achievements.
 
 The project will be considered complete only when:
 
-1. The existing design identity has been preserved.
-2. The original background and text colors remain unchanged.
+1. The existing design identity and owner-managed theme data have been preserved.
+2. The centralized dark charcoal/electric-blue default and light-mode palette work correctly.
 3. The website has a premium interactive 3D hero.
 4. Developer workspace and cybersecurity visuals are integrated.
 5. All three professional identities are represented correctly.
 6. Video editing is absent from professional positioning.
-7. The homepage contains all required sections.
+7. The homepage contains Hero → exactly 3 Services → exactly 3 Skills groups → GitHub Activity → exactly 3 Latest Blog posts → Contact → Footer.
 8. Project listing and details pages work.
 9. Blog listing and details pages work.
 10. Blog articles support multiple images.
@@ -1702,3 +1753,22 @@ Start with PHASE 1: EXISTING PROJECT AUDIT.
 Inspect first. Plan second. Implement third. Test everything. Then prepare for production.
 
 Do not skip phases or silently replace existing working functionality.
+
+---
+
+# PROMPT SYNCHRONIZATION LOG
+
+Updated 2026-12-07 to reflect the current repository implementation and the supplied portfolio brief.
+
+Synchronized items:
+
+- Existing React/Vite + Express/Mongoose architecture and current route families.
+- Private Super Admin authentication, CSRF/session behavior, and no-public-registration rule.
+- Homepage order and exact three-card limits for Services and Latest Blog.
+- Three grouped homepage skill cards.
+- Services navigation and removal of public Dashboard/Hire Me navigation items.
+- Dark charcoal/electric-blue defaults, light/dark toggle, and local preference persistence.
+- Owner identity, slogan, verified education facts, and no-fabrication policy.
+- Honest validation/reporting requirements, including local tooling failures.
+
+Known implementation limits that must remain explicit in future reports: the frontend is client-rendered for public SEO, GitHub contribution heatmaps are unavailable through the current integration, the blog editor is toolbar/HTML-based rather than a full WYSIWYG editor, and production storage/SMTP/MongoDB require environment configuration.

@@ -6,14 +6,14 @@ import { SocialIcon, useSocialLinks } from './SocialLinks.jsx';
 import { resolveAssetUrl } from '../../api/client.js';
 
 export function ServicesSection({ order }) {
-  const services = useApiResource('services?limit=100');
+  const services = useApiResource('services?limit=3&sort=displayOrder');
   if (services.loading || (!services.error && !services.data?.length)) return null;
   const items = services.data || [];
   return (
     <Section id="services" order={order} eyebrow="What I can do" title="Services &" highlight="expertise.">
       {services.error ? <p role="status" className="text-center text-sm text-orange-300">Could not load services: {services.error}</p> : (
         <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-          {items.slice(0, 6).map((service, index) => (
+          {items.slice(0, 3).map((service, index) => (
             <Reveal key={service._id} delay={(index % 3) * 70}>
               <article className="content-card h-full">
                 <p className="eyebrow mb-2">{service.category}</p>
@@ -24,24 +24,24 @@ export function ServicesSection({ order }) {
           ))}
         </div>
       )}
-      {!services.error && (services.meta?.total ?? items.length) > 6 && <SectionMoreLink href="/services" label="View all services" />}
+      {!services.error && (services.meta?.total ?? items.length) > 3 && <SectionMoreLink href="/services" label="View all services" />}
       <p className="mx-auto mt-8 max-w-2xl text-center text-xs leading-6 text-muted">Penetration testing and security assessments are performed only on systems for which the owner has given explicit, written authorization.</p>
     </Section>
   );
 }
 
 export function LatestBlogSection({ order }) {
-  const posts = useApiResource('blogs?limit=7');
+  const posts = useApiResource('blogs?limit=3&sort=-publishedAt');
   if (posts.loading || (!posts.error && !posts.data?.length)) return null;
   const items = posts.data || [];
   return (
     <Section id="blog" order={order} eyebrow="Writing" title="Latest" highlight="articles.">
       {posts.error ? <p role="status" className="text-center text-sm text-orange-300">Could not load articles: {posts.error}</p> : (
         <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-          {items.slice(0, 6).map((article, index) => <Reveal key={article._id} delay={index * 80} className="h-full"><BlogCard article={article} /></Reveal>)}
+          {items.slice(0, 3).map((article, index) => <Reveal key={article._id} delay={index * 80} className="h-full"><BlogCard article={article} /></Reveal>)}
         </div>
       )}
-      {!posts.error && (posts.meta?.total ?? items.length) > 6 && <SectionMoreLink href="/blog" label="View all articles" />}
+      {!posts.error && (posts.meta?.total ?? items.length) > 3 && <SectionMoreLink href="/blog" label="View all articles" />}
     </Section>
   );
 }

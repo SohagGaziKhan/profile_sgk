@@ -55,7 +55,12 @@ export default function App() {
       ? { title: undefined }
       : { title: pageSeo?.fullTitle || pageSeo?.metaTitle || staticTitle, description: pageSeo?.metaDescription, path: location.pathname });
 
-  useEffect(() => { applyTheme(theme.data); }, [theme.data]);
+  useEffect(() => {
+    const update = () => applyTheme(theme.data);
+    update();
+    window.addEventListener('portfolio:theme-change', update);
+    return () => window.removeEventListener('portfolio:theme-change', update);
+  }, [theme.data]);
 
   useEffect(() => {
     const logoUrl = resolveAssetUrl(site.data?.logo);

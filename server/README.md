@@ -38,6 +38,7 @@ start with missing or weak secrets. Important ones:
 | `STORAGE_DRIVER` | `local` (dev) or `s3` (S3-compatible production storage) |
 | `PUBLIC_BASE_URL` | Public URL of this API (used to build upload URLs) |
 | `ADMIN_EMAIL`, `ADMIN_PASSWORD` | Used **only** by `npm run seed:admin` |
+| `ADMIN_RESET` | Default `false`; set to `true` only for an explicit local Super Admin password reset |
 | `AUDIT_RETENTION_DAYS`, `CONTACT_RETENTION_DAYS` | `0` = keep forever; otherwise a TTL index expires old records |
 
 ## 3. Database setup & admin initialization
@@ -49,7 +50,7 @@ ADMIN_EMAIL=you@example.com ADMIN_PASSWORD='A-Long-Passw0rd!' npm run seed:admin
 ```
 
 * There is **no registration endpoint**. The only way to create the Super Admin is the seeder.
-* The seeder refuses weak passwords, never overwrites an existing admin, and never prints the password. Remove `ADMIN_PASSWORD` from the environment afterwards.
+* The seeder refuses weak passwords, never overwrites an existing admin unless `ADMIN_RESET=true` is explicitly set, and never prints the password. Remove `ADMIN_RESET` and `ADMIN_PASSWORD` from the environment afterwards.
 * Password policy: 12–72 characters, with upper-case, lower-case and a digit.
 
 ```bash

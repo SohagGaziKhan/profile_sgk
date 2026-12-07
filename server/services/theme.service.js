@@ -7,16 +7,16 @@ import { themeSchema } from '../validators/theme.validator.js';
 export const HISTORY_LIMIT = 20;
 
 const light = {
-  primary: '#c2410c', secondary: '#ea580c', accent: '#f97316',
-  background: '#fffaf6', surface: '#fff7ed', cardBackground: '#ffffff',
-  text: '#1c1917', mutedText: '#78716c', border: '#fed7aa',
-  navbar: '#fffaf6', footer: '#1c1917', button: '#ea580c', buttonText: '#ffffff',
+  primary: '#1d4ed8', secondary: '#2563eb', accent: '#3b82f6',
+  background: '#f8fafc', surface: '#f1f5f9', cardBackground: '#ffffff',
+  text: '#0f172a', mutedText: '#64748b', border: '#cbd5e1',
+  navbar: '#f8fafc', footer: '#0f172a', button: '#2563eb', buttonText: '#ffffff',
 };
 const dark = {
-  primary: '#ff5a1f', secondary: '#ff9a3c', accent: '#ff783f',
-  background: '#07070a', surface: '#0c0c10', cardBackground: '#101014',
-  text: '#f4f1ec', mutedText: '#8d8a85', border: '#26262c',
-  navbar: '#07070a', footer: '#07070a', button: '#ff5a1f', buttonText: '#120800',
+  primary: '#3b82f6', secondary: '#60a5fa', accent: '#93c5fd',
+  background: '#070b14', surface: '#0b1220', cardBackground: '#101a2b',
+  text: '#eff6ff', mutedText: '#94a3b8', border: '#25334a',
+  navbar: '#070b14', footer: '#070b14', button: '#3b82f6', buttonText: '#ffffff',
 };
 
 /** Used when no theme is stored or the database is unavailable, so the site always renders. */

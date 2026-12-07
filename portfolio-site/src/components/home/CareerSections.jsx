@@ -111,7 +111,11 @@ export function CertificationsSection({ order, itemLimit }) {
   );
 }
 
-const SKILL_ORDER = ['Full-Stack Development', 'DevOps & Infrastructure', 'Cybersecurity', 'SEO'];
+const skillCard = (category) => {
+  if (/cyber|security|penetrat/i.test(category)) return 'Cybersecurity';
+  if (/devops|infrastructure|seo|linux|network/i.test(category)) return 'DevOps & SEO';
+  return 'Development';
+};
 export function SkillsSection({ order, showHeading = true, emptyMessage, itemLimit }) {
   const { items, meta, loading, error } = useList('skills?limit=100');
   if (loading) return null;
@@ -119,8 +123,8 @@ export function SkillsSection({ order, showHeading = true, emptyMessage, itemLim
     return emptyMessage ? <Section id="skills" order={order} eyebrow="Technical expertise" title="Skills" highlight="& tools." heading={showHeading}><p className="text-center text-sm text-muted">{emptyMessage}</p></Section> : null;
   }
   const visible = itemLimit ? items.slice(0, itemLimit) : items;
-  const groups = visible.reduce((acc, skill) => { (acc[skill.category || 'Other'] ||= []).push(skill); return acc; }, {});
-  const names = Object.keys(groups).sort((a, b) => (SKILL_ORDER.indexOf(a) + 1 || 99) - (SKILL_ORDER.indexOf(b) + 1 || 99));
+  const groups = visible.reduce((acc, skill) => { (acc[skillCard(skill.category || 'Other')] ||= []).push(skill); return acc; }, {});
+  const names = ['Cybersecurity', 'Development', 'DevOps & SEO'].filter((name) => groups[name]?.length);
   return (
     <Section id="skills" order={order} eyebrow="Technical expertise" title="Skills" highlight="& tools." heading={showHeading}>
       {error ? <ErrorNote error={error} /> : (
